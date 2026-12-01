@@ -19,6 +19,7 @@
      data-name         (optional) product name in the phone sticky bar               default "Optimal NanoBlue"
      data-image        (optional) image URL in the phone sticky bar                  default NanoBlue bottle
      data-one-note     (optional) note under Buy 1 on One-time                       default "1 bottle · 30 servings"
+     data-once-sub     (optional) line under the One-time title                       default none ("Single order" in single mode)
    Single product: give data-prices / data-sub-prices only a "1|…" entry and the bundle cards disappear;
    the two plan cards show their own prices instead (store-style Subscribe & Save / One-time choice).
 
@@ -261,6 +262,8 @@
     var oneNote = oneNoteAttr == null ? '1 bottle · 30 servings' : oneNoteAttr;
 
     var single = list.length === 1 && both;
+    var onceSubAttr = slot.getAttribute('data-once-sub');
+    var onceSub = onceSubAttr == null ? (single ? 'Single order' : '') : onceSubAttr;
     var pp = single ? function (pl) { return '<span class="ohs-bb__prices"><span class="ohs-bb__price" data-bb-pprice="' + pl + '"></span><s data-bb-pwas="' + pl + '"></s></span>'; } : function () { return ''; };
     var html = '<div class="ohs ohs-bb' + (single ? ' ohs-bb--single' : '') + '" data-ohs-bb>' +
       '<div class="ohs-bb__head"><span class="ohs-bb__label" id="' + uid + '-h">' + (single ? 'Choose how you buy' : 'Choose your bundle') + '</span><span class="ohs-bb__badge" data-bb-saved hidden></span></div>';
@@ -269,7 +272,7 @@
         '<div class="ohs-bb__opt" role="radio" data-plan="subscribe"><span class="ohs-bb__radio" aria-hidden="true"></span>' +
           '<span class="ohs-bb__ptext"><span class="ohs-bb__ptitle" data-bb-ptitle>Subscribe &amp; Save</span><span class="ohs-bb__psub" data-bb-psub></span></span>' + pp('subscribe') + '</div>' +
         '<div class="ohs-bb__opt" role="radio" data-plan="once"><span class="ohs-bb__radio" aria-hidden="true"></span>' +
-          '<span class="ohs-bb__ptext"><span class="ohs-bb__ptitle">One-time</span><span class="ohs-bb__psub">' + (single ? 'Single order · HSA/FSA via TrueMed' : 'HSA/FSA via TrueMed') + '</span></span>' + pp('once') + '</div>' +
+          '<span class="ohs-bb__ptext"><span class="ohs-bb__ptitle">One-time</span>' + (onceSub ? '<span class="ohs-bb__psub">' + esc(onceSub) + '</span>' : '') + '</span>' + pp('once') + '</div>' +
       '</div>';
     }
     if (hasSub) {
