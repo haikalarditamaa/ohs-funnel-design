@@ -7,6 +7,8 @@
                    icons Dairy Free, Gluten Free, GMP, Non-GMO, Vegetarian, Whole Food
      diet-7        add to diet-badges for the 7-badge set (no TruShield): 7 per row on desktop (4 on phones),
                    icons as the 8-badge order minus the last
+     diet-6o       add to diet-badges for the 6-badge set without Vegetarian (no Vegetarian, no TruShield):
+                   6 per row (3 on phones), icons Dairy Free, Gluten Free, GMP, Non-GMO, Opti-Blend, Whole Food
      review grid   rows of 2 "review" columns inside a nested Section (Section tagged sec-code)
      meta-plain    on a review "meta" Paragraph: hides the verified tick (for unverified reviews)
      stars-49      4.9 stars (98% fill)
@@ -56,10 +58,13 @@
 [data-ohs~="diet-badges"][data-ohs~="diet-6"] li:nth-child(5) { --ico: var(--i-vegetarian) }
 [data-ohs~="diet-badges"][data-ohs~="diet-6"] li:nth-child(6) { --ico: var(--i-wholefood) }
 [data-ohs~="diet-badges"][data-ohs~="diet-7"] ul { grid-template-columns: repeat(7, minmax(0, 1fr)) }
+[data-ohs~="diet-badges"][data-ohs~="diet-6o"] ul { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+[data-ohs~="diet-badges"][data-ohs~="diet-6o"] li:nth-child(6) { --ico: var(--i-wholefood) }
 @media (max-width: 767px) {
   [data-ohs~="diet-badges"] ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 8px }
   [data-ohs~="diet-badges"][data-ohs~="diet-6"] ul { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   [data-ohs~="diet-badges"][data-ohs~="diet-7"] ul { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  [data-ohs~="diet-badges"][data-ohs~="diet-6o"] ul { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   [data-ohs~="diet-badges"] li { padding-top: 60px !important; font-size: 12px !important; line-height: 16px !important }
   [data-ohs~="diet-badges"] li::before { width: 52px; height: 52px; margin-left: -26px }
   [data-ohs~="diet-badges"] li::after { top: 14px; width: 24px; height: 24px; margin-left: -12px }
