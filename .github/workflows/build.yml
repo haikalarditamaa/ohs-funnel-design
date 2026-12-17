@@ -1,0 +1,32 @@
+# On every push to main: rebuild ohs.css / ohs.js, commit them if they changed,
+# then clear jsDelivr's cache so the @main links serve the new files within a minute.
+# Run it by hand (Actions → Build & purge → Run workflow) to just clear the cache.
+name: Build & purge
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh
+      - name: Commit bundle if it changed
+        run: |
+          if ! git diff --quiet -- ohs.css ohs.js || [ -n "$(git ls-files --others -- ohs.css ohs.js)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add ohs.css ohs.js
+            git commit -m "Build ohs.css / ohs.js"
+            git push
+          fi
+      - name: Purge jsDelivr @main cache
+        run: |
+          sleep 5
+          for f in ohs.css ohs.js header.js style.css carousel.css pdp-extras.css checkout.css thankyou.css footer.js buybox.js slider.js thankyou.js; do
+            curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/$f" > /dev/null && echo "purged $f"
+          done
